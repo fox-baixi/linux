@@ -6,25 +6,30 @@
 
 ### 1. SSH 密钥与认证管理 (`ssh/`)
 
-- **公钥文件**：[`ssh/target_key.pub`](ssh/target_key.pub)（后续如需更换公钥直接修改此文件推送到 GitHub 即可）。
+- **基础公钥**：[`ssh/target_key.pub`](ssh/target_key.pub)
+- **dsh 专属受限公钥**：[`ssh/dsh_key.pub`](ssh/dsh_key.pub)（自动附加来源 IP 限制规则）
 
-#### 方式 A：免确认极速全自动执行（推荐：0 交互直接执行）
-自动比对公钥与密码状态，若未配置或公钥不符则自动写入并关闭密码登录，自动重启生效：
+#### 一键全自动执行（默认同时配置基础公钥 + dsh 公钥，并关闭密码登录）
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh)
 ```
 
-#### 方式 B：单次确认交互执行
-自动检测状态，仅需确认一次即可完成更新并自动关闭密码登录：
+#### 按需传参（不需要某项时加参数）
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/setup_ssh.sh)
-```
+# 不配置 dsh 专属公钥（仅配置基础公钥并关闭密码登录，已存在的 dsh 密钥会自动保留）
+bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh) --no-dsh
 
-#### 方式 C：dsh 专属受限公钥管理（限制来源 IP，安全增量追加/更新）
-- **专属公钥文件**：[`ssh/dsh_key.pub`](ssh/dsh_key.pub)
-- **特性**：不覆盖、不冲突原有公钥；自动比对 `dsh` 标识公钥及 IP 限制规则，已是最新则跳过，旧版本则自动更新：
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/dsh_ssh.sh)
+# 仅配置/更新 dsh 专属公钥（不改动基础公钥与密码登录设置）
+bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh) --only-dsh
+
+# 配置公钥但保留密码登录
+bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh) --keep-password
+
+# 交互确认模式（先展示当前状态，确认后再变更）
+bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh) -i
+
+# 查看完整参数帮助
+bash <(curl -fsSL https://raw.githubusercontent.com/fox-baixi/linux/main/ssh/auto_ssh.sh) --help
 ```
 
 
