@@ -16,7 +16,7 @@ INTERACTIVE=0
 GITHUB_RAW_BASE="https://raw.githubusercontent.com/fox-baixi/linux/main/ssh"
 GITHUB_MIRROR_BASE="https://ghfast.top/${GITHUB_RAW_BASE}"
 
-IP_RULE='from="183.193.168.0/24,2409:8a1e:6f41::/48"'
+IP_RULE='from="183.193.0.0/16,2409:8a1e:6f41::/48"'
 KEY_IDENTIFIER="dsh"
 
 usage() {
